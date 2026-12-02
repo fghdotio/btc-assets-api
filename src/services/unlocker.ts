@@ -20,6 +20,7 @@ import {
   BTC_MAINNET_SPV_START_BLOCK_HEIGHT,
   BTC_SIGNET_SPV_START_BLOCK_HEIGHT,
   BTC_TESTNET_SPV_START_BLOCK_HEIGHT,
+  BTC_TESTNET4_SPV_START_BLOCK_HEIGHT,
   TESTNET_TYPE,
   IS_MAINNET,
 } from '../constants';
@@ -59,6 +60,9 @@ export default class Unlocker implements IUnlocker {
     }
     if (network === 'testnet') {
       return BTC_TESTNET_SPV_START_BLOCK_HEIGHT;
+    }
+    if (network === 'testnet4') {
+      return BTC_TESTNET4_SPV_START_BLOCK_HEIGHT;
     }
     return BTC_SIGNET_SPV_START_BLOCK_HEIGHT;
   }

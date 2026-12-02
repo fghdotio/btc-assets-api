@@ -14,9 +14,12 @@ export class MempoolClient implements IBitcoinDataProvider {
     cradle: Cradle,
   ) {
     const url = new URL(baseURL);
+    const network = cradle.env.NETWORK;
     this.mempool = mempoolJS({
       hostname: url.hostname,
-      network: cradle.env.NETWORK,
+      network,
+      // mempool.js only prefixes /testnet and /signet and would silently use the mainnet API for testnet4
+      config: network === 'testnet4' ? { baseURL: `${url.protocol}//${url.host}/testnet4/api/` } : undefined,
     });
   }
 

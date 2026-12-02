@@ -22,7 +22,7 @@ const envSchema = z
     NODE_ENV: z.string().default('development'),
     PORT: z.string().optional(),
     ADDRESS: z.string().optional(),
-    NETWORK: z.enum(['mainnet', 'testnet', 'signet']).default('testnet'),
+    NETWORK: z.enum(['mainnet', 'testnet', 'signet', 'testnet4']).default('testnet'),
     LOGGER_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
 
     /**

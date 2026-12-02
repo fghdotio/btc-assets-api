@@ -5,6 +5,7 @@ const GENESIS = {
   mainnet: '000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f',
   testnet: '000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943',
   signet: '00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6',
+  testnet4: '00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043',
 };
 const MAX_SATOSHI = 2_100_000_000_000_000;
 const HASH = /^[a-f0-9]{64}$/;
@@ -35,7 +36,7 @@ function url(name, value) {
 const assetURL = url('E2E_ASSET_API_URL', required('E2E_ASSET_API_URL'));
 const asset = assetURL.href.replace(/\/$/, '');
 const network = required('E2E_BTC_NETWORK');
-assert(Object.hasOwn(GENESIS, network), 'E2E_BTC_NETWORK must be mainnet, testnet (Testnet3), or signet');
+assert(Object.hasOwn(GENESIS, network), 'E2E_BTC_NETWORK must be mainnet, testnet (Testnet3), signet, or testnet4');
 const address = encodeURIComponent(required('E2E_BTC_ADDRESS'));
 const outpoint = required('E2E_BTC_OUTPOINT');
 assert(BTC_OUTPOINT.test(outpoint), 'E2E_BTC_OUTPOINT must be txid:vout (decimal vout)');

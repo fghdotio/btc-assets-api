@@ -5,12 +5,22 @@ export enum NetworkType {
   mainnet = 'mainnet',
   testnet = 'testnet',
   signet = 'signet',
+  testnet4 = 'testnet4',
 }
 
 export const TestnetTypeMap: Record<NetworkType, BTCTestnetType | undefined> = {
   [NetworkType.mainnet]: undefined,
   [NetworkType.testnet]: 'Testnet3',
   [NetworkType.signet]: 'Signet',
+  [NetworkType.testnet4]: 'Testnet4',
+};
+
+// Bitcoin genesis block hashes, used to verify the backends run on the configured network
+export const BTC_GENESIS_BLOCK_HASHES: Record<NetworkType, string> = {
+  [NetworkType.mainnet]: '000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f',
+  [NetworkType.testnet]: '000000000933ea01ad0ee984209779baaec3ced90fa3f408719526f8d77f4943',
+  [NetworkType.signet]: '00000008819873e925422c1ff0f99f7cc9bbb232af63a077a480a3633bee1ef6',
+  [NetworkType.testnet4]: '00000000da84f2bafbbc53dee25a72ae507ff4914b867c565be350b0da8bf043',
 };
 
 export const CUSTOM_HEADERS = {
@@ -37,6 +47,9 @@ export const BTC_TESTNET_SPV_START_BLOCK_HEIGHT = 2584900;
 // ref: https://mempool.space/signet/block/000000b2af39a66ec81d414b102804d975c5c4527adfd9bd3cabf2b7b4634737
 // Signet BTC SPV deployment time: https://pudge.explorer.nervos.org/transaction/0x61efdeddbaa0bb4132c0eb174b3e8002ff5ec430f61ba46f30768d683c516eec
 export const BTC_SIGNET_SPV_START_BLOCK_HEIGHT = 199800;
+
+// The BTC SPV client for BTC Testnet4 on CKB Testnet starts at this block (see @rgbpp-sdk/ckb Testnet4 support)
+export const BTC_TESTNET4_SPV_START_BLOCK_HEIGHT = 163296;
 
 // estimate time: 2024-04-02 06:20:03
 // ref: https://mempool.space/block/0000000000000000000077d98a103858c7d7cbc5ba67a4135f348a436bec1748

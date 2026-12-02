@@ -62,7 +62,7 @@ cp .env.example .env
 Update the configuration values:
 
 ```env
-# Bitcoin network, testnet by default
+# Bitcoin network: mainnet, testnet (Testnet3), signet or testnet4; testnet by default
 NETWORK=testnet
 
 # Set /token/generate default domain param
@@ -212,7 +212,7 @@ Use Node.js 20 or newer and a quiet address with a known confirmed, currently un
 
 ```sh
 export E2E_ASSET_API_URL=http://localhost:3000
-export E2E_BTC_NETWORK=testnet # mainnet, testnet (Testnet3), or signet
+export E2E_BTC_NETWORK=testnet # mainnet, testnet (Testnet3), signet, or testnet4
 export E2E_BTC_ADDRESS='<BTC address>'
 export E2E_BTC_OUTPOINT='<txid>:<decimal vout>'
 export E2E_BTC_VALUE_SATS='<amount in satoshis>'

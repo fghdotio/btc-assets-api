@@ -38,8 +38,8 @@ import BaseQueueWorker from './base/queue-worker';
 import { Env } from '../env';
 import { getCommitmentFromBtcTx } from '../utils/commitment';
 import { isBtcTimeLock, isRgbppLock } from '../utils/lockscript';
-import { addLatestCellDepIfNeeded } from '../utils/cell-deps';
-import { IS_MAINNET } from '../constants';
+import { addLatestCellDepIfNeeded, getCellDepsNetworkKey } from '../utils/cell-deps';
+import { IS_MAINNET, TESTNET_TYPE } from '../constants';
 
 export interface ITransactionRequest {
   txid: string;
@@ -166,7 +166,7 @@ export default class TransactionProcessor
         }
         return {
           ...output,
-          lock: genRgbppLockScript(buildPreLockArgs(unpack.outIndex), IS_MAINNET),
+          lock: genRgbppLockScript(buildPreLockArgs(unpack.outIndex), IS_MAINNET, TESTNET_TYPE),
         };
       }
       if (isBtcTimeLock(lock)) {
@@ -177,7 +177,7 @@ export default class TransactionProcessor
         const toLock = lockScriptFromBtcTimeLockArgs(lock.args);
         return {
           ...output,
-          lock: genBtcTimeLockScript(toLock, IS_MAINNET),
+          lock: genBtcTimeLockScript(toLock, IS_MAINNET, TESTNET_TYPE),
         };
       }
       return output;
@@ -619,20 +619,18 @@ export default class TransactionProcessor
           throw new Error('Cell dependencies fetch returned empty response - unable to repair transaction');
         }
 
-        const network = IS_MAINNET ? 'mainnet' : 'testnet';
-        if (!latestCellDeps.rgbpp?.[network] || !latestCellDeps.btcTime?.[network]) {
+        const network = getCellDepsNetworkKey(IS_MAINNET, TESTNET_TYPE);
+        const latestRgbppDep = latestCellDeps.rgbpp?.[network];
+        const latestBtcTimeLockDep = latestCellDeps.btcTime?.[network];
+        if (!latestRgbppDep || !latestBtcTimeLockDep) {
           throw new Error(`Missing ${network} cell dependencies configuration`);
         }
 
-        const latestRgbppDepAdded = addLatestCellDepIfNeeded(
-          ckbRawTx,
-          latestCellDeps.rgbpp[network],
-          rgbppCellDepRequired,
-        );
+        const latestRgbppDepAdded = addLatestCellDepIfNeeded(ckbRawTx, latestRgbppDep, rgbppCellDepRequired);
 
         const latestBtcTimeLockDepAdded = addLatestCellDepIfNeeded(
           ckbRawTx,
-          latestCellDeps.btcTime[network],
+          latestBtcTimeLockDep,
           btcTimeLockCellDepRequired,
         );
 
