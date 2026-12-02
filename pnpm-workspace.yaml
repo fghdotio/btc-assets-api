@@ -7,3 +7,10 @@ allowBuilds:
   esbuild: true
   msgpackr-extract: true
   simple-git-hooks: false
+
+# Temporary: @rgbpp-sdk packed from fghdotio/rgbpp-sdk feat/testnet4 (db92f27) for BTC Testnet4.
+# Replace with the published release and remove vendor/rgbpp-sdk once it is on npm.
+overrides:
+  '@rgbpp-sdk/btc': file:./vendor/rgbpp-sdk/rgbpp-sdk-btc-0.7.3.tgz
+  '@rgbpp-sdk/ckb': file:./vendor/rgbpp-sdk/rgbpp-sdk-ckb-0.7.3.tgz
+  '@rgbpp-sdk/service': file:./vendor/rgbpp-sdk/rgbpp-sdk-service-0.7.3.tgz
